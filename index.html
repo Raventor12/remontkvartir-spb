@@ -1,0 +1,1502 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>РемонтКвартир СПБ - Качественный ремонт квартир в Санкт-Петербурге под ключ</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css">
+    <style>
+        :root {
+            --primary: #FF6B35;
+            --secondary: #004E89;
+            --accent: #00A896;
+            --light: #F8F9FA;
+            --dark: #212529;
+        }
+        
+        * {
+            font-family: 'Open Sans', sans-serif;
+        }
+        
+        h1, h2, h3, h4, h5, h6, .navbar-brand {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+        }
+        
+        body {
+            padding-top: 80px;
+            overflow-x: hidden;
+        }
+        
+        .navbar {
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            background: rgba(255,255,255,0.98) !important;
+            backdrop-filter: blur(10px);
+            padding: 15px 0;
+            transition: all 0.3s;
+        }
+        
+        .navbar-scrolled {
+            padding: 10px 0;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.1);
+        }
+        
+        .hero-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            padding: 150px 0 100px;
+            position: relative;
+        }
+        
+        .hero-badge {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 107, 53, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(255, 107, 53, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 107, 53, 0); }
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            border: none;
+            padding: 15px 35px;
+            font-weight: 600;
+            border-radius: 10px;
+            transition: all 0.3s;
+            font-size: 18px;
+        }
+        
+        .btn-primary:hover {
+            background: #e55a2b;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 107, 53, 0.3);
+        }
+        
+        .btn-secondary {
+            background: var(--secondary);
+            border: none;
+            padding: 15px 35px;
+            font-weight: 600;
+            border-radius: 10px;
+            transition: all 0.3s;
+        }
+        
+        .btn-secondary:hover {
+            background: #003a66;
+            transform: translateY(-3px);
+        }
+        
+        .section-title {
+            position: relative;
+            padding-bottom: 15px;
+            margin-bottom: 50px;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background: var(--primary);
+        }
+        
+        .section-title.center:after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .feature-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            height: 100%;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid #f0f0f0;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary), #FF9A3D);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            color: white;
+            margin-bottom: 25px;
+        }
+        
+        .service-card {
+            border-radius: 15px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: none;
+            height: 100%;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .service-card img {
+            height: 220px;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .service-card:hover img {
+            transform: scale(1.05);
+        }
+        
+        .portfolio-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 30px;
+            height: 350px;
+        }
+        
+        .portfolio-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .portfolio-item:hover img {
+            transform: scale(1.05);
+        }
+        
+        .portfolio-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            color: white;
+            padding: 30px;
+            transform: translateY(20px);
+            opacity: 0;
+            transition: all 0.3s;
+        }
+        
+        .portfolio-item:hover .portfolio-overlay {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        .form-control, .form-select {
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+            font-size: 16px;
+        }
+        
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 0.25rem rgba(255, 107, 53, 0.25);
+        }
+        
+        .calculator-box {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            border: 1px solid #f0f0f0;
+        }
+        
+        .range-slider {
+            width: 100%;
+            height: 8px;
+            -webkit-appearance: none;
+            background: #e9ecef;
+            border-radius: 5px;
+            outline: none;
+        }
+        
+        .range-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 24px;
+            height: 24px;
+            background: var(--primary);
+            border-radius: 50%;
+            cursor: pointer;
+        }
+        
+        .price-badge {
+            background: var(--accent);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            display: inline-block;
+        }
+        
+        .guarantee-card {
+            background: linear-gradient(135deg, var(--secondary), #0066B3);
+            color: white;
+            border-radius: 15px;
+            padding: 40px;
+            height: 100%;
+        }
+        
+        .review-card {
+            border-radius: 15px;
+            padding: 30px;
+            background: white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border: 1px solid #f0f0f0;
+            height: 100%;
+        }
+        
+        .review-author {
+            display: flex;
+            align-items: center;
+            margin-top: 20px;
+        }
+        
+        .review-author img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 15px;
+        }
+        
+        .sticky-widget {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+        }
+        
+        .whatsapp-btn {
+            width: 60px;
+            height: 60px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 30px;
+            box-shadow: 0 5px 20px rgba(37, 211, 102, 0.4);
+            transition: all 0.3s;
+        }
+        
+        .whatsapp-btn:hover {
+            transform: scale(1.1);
+            color: white;
+        }
+        
+        .phone-fixed {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            z-index: 1000;
+        }
+        
+        .phone-btn {
+            width: 60px;
+            height: 60px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 25px;
+            box-shadow: 0 5px 20px rgba(255, 107, 53, 0.4);
+            transition: all 0.3s;
+        }
+        
+        .phone-btn:hover {
+            transform: scale(1.1);
+            color: white;
+        }
+        
+        .contact-info-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            height: 100%;
+            border: 1px solid #f0f0f0;
+        }
+        
+        .map-container {
+            border-radius: 15px;
+            overflow: hidden;
+            height: 100%;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+        
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .timeline:before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: var(--primary);
+            transform: translateX(-50%);
+        }
+        
+        .timeline-item {
+            margin-bottom: 50px;
+            position: relative;
+            width: 45%;
+        }
+        
+        .timeline-item:nth-child(odd) {
+            margin-left: 0;
+            margin-right: auto;
+            padding-right: 60px;
+        }
+        
+        .timeline-item:nth-child(even) {
+            margin-left: auto;
+            margin-right: 0;
+            padding-left: 60px;
+        }
+        
+        .timeline-icon {
+            position: absolute;
+            top: 0;
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+        
+        .timeline-item:nth-child(odd) .timeline-icon {
+            right: -25px;
+        }
+        
+        .timeline-item:nth-child(even) .timeline-icon {
+            left: -25px;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 120px 0 80px;
+                background-attachment: scroll;
+                text-align: center;
+            }
+            
+            .hero-section h1 {
+                font-size: 2rem;
+            }
+            
+            .section-title:after {
+                left: 0;
+                transform: none;
+            }
+            
+            .section-title.center:after {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+            
+            .timeline:before {
+                left: 30px;
+            }
+            
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px !important;
+                padding-right: 0 !important;
+                margin-left: 0 !important;
+            }
+            
+            .timeline-icon {
+                left: 5px !important;
+                right: auto !important;
+            }
+            
+            .sticky-widget {
+                bottom: 20px;
+                right: 20px;
+            }
+            
+            .phone-fixed {
+                bottom: 90px;
+                right: 20px;
+            }
+            
+            .calculator-box {
+                padding: 25px;
+            }
+        }
+        
+        .swiper {
+            width: 100%;
+            padding: 30px 0 50px;
+        }
+        
+        .swiper-slide {
+            height: auto;
+        }
+        
+        .swiper-pagination-bullet-active {
+            background: var(--primary) !important;
+        }
+        
+        .swiper-button-next, .swiper-button-prev {
+            color: var(--primary) !important;
+        }
+        
+        .stats-counter {
+            font-size: 48px;
+            font-weight: 800;
+            color: var(--primary);
+            line-height: 1;
+        }
+        
+        .modal-content {
+            border-radius: 20px;
+            overflow: hidden;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Навигация -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-home text-primary me-2"></i>
+                <span class="fw-bold">РемонтКвартир<span class="text-primary">СПБ</span></span>
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home">Главная</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#services">Услуги</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#portfolio">Портфолио</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#prices">Цены</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#steps">Этапы</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#reviews">Отзывы</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contacts">Контакты</a>
+                    </li>
+                </ul>
+                
+                <div class="d-flex ms-lg-3 mt-3 mt-lg-0">
+                    <a href="tel:+78121234567" class="btn btn-primary">
+                        <i class="fas fa-phone-alt me-2"></i>+7 (812) 123-45-67
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Главный экран -->
+    <section class="hero-section" id="home">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-7">
+                    <div class="hero-badge">
+                        <i class="fas fa-medal me-2"></i>Лучшие цены в СПБ 2024
+                    </div>
+                    
+                    <h1 class="display-4 fw-bold mb-4">🏠 Качественный ремонт квартир в Санкт-Петербурге <span class="text-primary">под ключ</span></h1>
+                    <p class="lead mb-4">✅ Гарантия 3 года • ✅ Фиксированные цены • ✅ Работаем без предоплаты • ✅ Сделаем за 14-30 дней</p>
+                    
+                    <div class="row mb-4">
+                        <div class="col-md-6 mb-3">
+                            <p><i class="fas fa-check-circle text-primary me-2"></i> Бесплатный выезд замерщика</p>
+                            <p><i class="fas fa-check-circle text-primary me-2"></i> Дизайн-проект в подарок</p>
+                            <p><i class="fas fa-check-circle text-primary me-2"></i> Уборка после ремонта</p>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <p><i class="fas fa-check-circle text-primary me-2"></i> 124+ сданных объектов</p>
+                            <p><i class="fas fa-check-circle text-primary me-2"></i> Работаем официально по договору</p>
+                            <p><i class="fas fa-check-circle text-primary me-2"></i> Рассрочка 0% на 6 месяцев</p>
+                        </div>
+                    </div>
+                    
+                    <div class="d-flex flex-column flex-sm-row gap-3">
+                        <button class="btn btn-primary btn-lg" data-bs-toggle="modal" data-bs-target="#callbackModal">
+                            <i class="fas fa-calculator me-2"></i>Рассчитать стоимость ремонта
+                        </button>
+                        <a href="#contacts" class="btn btn-outline-light btn-lg">
+                            <i class="fas fa-map-marker-alt me-2"></i>Пригласить замерщика
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-5 mt-5 mt-lg-0">
+                    <div class="calculator-box">
+                        <h4 class="mb-4">📐 Рассчитайте стоимость ремонта за 1 минуту</h4>
+                        <form id="quickCalculator">
+                            <div class="mb-3">
+                                <label class="form-label">Тип ремонта</label>
+                                <select class="form-select" id="repairType">
+                                    <option value="cosmetic">Косметический (от 3 500 ₽/м²)</option>
+                                    <option value="standard" selected>Капитальный (от 6 500 ₽/м²)</option>
+                                    <option value="euro">Евроремонт (от 9 500 ₽/м²)</option>
+                                    <option value="designer">Дизайнерский (от 12 000 ₽/м²)</option>
+                                </select>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label class="form-label">Площадь квартиры: <span id="areaValue">60</span> м²</label>
+                                <input type="range" class="range-slider" id="areaRange" min="20" max="200" value="60">
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Количество комнат</label>
+                                <select class="form-select" id="roomsCount">
+                                    <option value="1">1 комната</option>
+                                    <option value="2" selected>2 комнаты</option>
+                                    <option value="3">3 комнаты</option>
+                                    <option value="4">4+ комнаты</option>
+                                </select>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <div class="alert alert-primary">
+                                    <h5 class="mb-0">Примерная стоимость: <span id="totalPrice" class="fw-bold">390 000</span> ₽</h5>
+                                    <small class="text-muted">Точную стоимость рассчитает наш замерщик</small>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <input type="text" class="form-control" placeholder="Ваше имя" required>
+                            </div>
+                            <div class="mb-3">
+                                <input type="tel" class="form-control" placeholder="Телефон" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100">
+                                <i class="fas fa-paper-plane me-2"></i>Получить точный расчет
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Преимущества -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col-12 text-center">
+                    <h2 class="section-title center fw-bold">✨ Почему выбирают нас?</h2>
+                    <p class="text-muted">Более 7 лет делаем ремонты, которые радуют наших клиентов</p>
+                </div>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3">
+                    <div class="feature-card text-center">
+                        <div class="feature-icon mx-auto">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <h5>Сроки в договоре</h5>
+                        <p class="text-muted">Строго соблюдаем сроки ремонта. За каждый день просрочки - 1% от суммы договора</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-3">
+                    <div class="feature-card text-center">
+                        <div class="feature-icon mx-auto">
+                            <i class="fas fa-ruler-combined"></i>
+                        </div>
+                        <h5>Бесплатный замер</h5>
+                        <p class="text-muted">Выезд инженера-замерщика в любой район СПБ бесплатно. Составим смету за 1 час</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-3">
+                    <div class="feature-card text-center">
+                        <div class="feature-icon mx-auto">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h5>Гарантия 3 года</h5>
+                        <p class="text-muted">Даем официальную гарантию на все виды работ. Устраняем недостатки бесплатно</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-3">
+                    <div class="feature-card text-center">
+                        <div class="feature-icon mx-auto">
+                            <i class="fas fa-user-check"></i>
+                        </div>
+                        <h5>Персональный прораб</h5>
+                        <p class="text-muted">Закрепляем персонального прораба за вашим объектом. Контроль качества на каждом этапе</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mt-5 pt-4">
+                <div class="col-12">
+                    <div class="bg-white rounded-3 p-4 p-md-5 shadow-sm">
+                        <div class="row text-center">
+                            <div class="col-md-3 col-6 mb-4">
+                                <div class="stats-counter">124+</div>
+                                <p class="text-muted">Сданных объектов</p>
+                            </div>
+                            <div class="col-md-3 col-6 mb-4">
+                                <div class="stats-counter">7</div>
+                                <p class="text-muted">Лет опыта</p>
+                            </div>
+                            <div class="col-md-3 col-6 mb-4">
+                                <div class="stats-counter">36</div>
+                                <p class="text-muted">Специалистов</p>
+                            </div>
+                            <div class="col-md-3 col-6 mb-4">
+                                <div class="stats-counter">98%</div>
+                                <p class="text-muted">Довольных клиентов</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Услуги -->
+    <section class="py-5" id="services">
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col-12">
+                    <h2 class="section-title fw-bold">🛠 Наши услуги по ремонту</h2>
+                    <p class="text-muted">Полный комплекс работ от демонтажа до уборки</p>
+                </div>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="service-card card">
+                        <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="card-img-top" alt="Косметический ремонт">
+                        <div class="card-body">
+                            <h5 class="card-title">🎨 Косметический ремонт</h5>
+                            <p class="card-text">Поклейка обоев, покраска стен, замена напольного покрытия, монтаж плинтусов. Идеально для обновления квартиры.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="price-badge">от 3 500 ₽/м²</span>
+                                <button class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#callbackModal">Заказать</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="service-card card">
+                        <img src="https://images.unsplash.com/photo-1519710164239-da123dc03ef4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="card-img-top" alt="Капитальный ремонт">
+                        <div class="card-body">
+                            <h5 class="card-title">🏗 Капитальный ремонт</h5>
+                            <p class="card-text">Демонтаж, выравнивание стен и полов, замена электропроводки, сантехники, установка дверей и окон.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="price-badge">от 6 500 ₽/м²</span>
+                                <button class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#callbackModal">Заказать</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="service-card card">
+                        <img src="https://avatars.mds.yandex.net/i?id=ec64052dcac7fbd26f2572d2b74ac32a252f3d1c-4080597-images-thumbs&n=13" class="card-img-top" alt="Евроремонт">
+                        <div class="card-body">
+                            <h5 class="card-title">🏠 Евроремонт</h5>
+                            <p class="card-text">Работы премиум-класса с использованием современных материалов и технологий. Дизайн-проект включен.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="price-badge">от 9 500 ₽/м²</span>
+                                <button class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#callbackModal">Заказать</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="service-card card">
+                        <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="card-img-top" alt="Ванная комната">
+                        <div class="card-body">
+                            <h5 class="card-title">🚿 Ремонт ванной комнаты</h5>
+                            <p class="card-text">Полный комплекс работ: гидроизоляция, укладка плитки, установка сантехники, монтаж освещения.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="price-badge">от 75 000 ₽</span>
+                                <button class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#callbackModal">Заказать</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="service-card card">
+                        <img src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="card-img-top" alt="Кухня">
+                        <div class="card-body">
+                            <h5 class="card-title">🍳 Ремонт кухни</h5>
+                            <p class="card-text">Эргономичный дизайн, монтаж кухонного гарнитура, установка техники, отделка стен и пола.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="price-badge">от 85 000 ₽</span>
+                                <button class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#callbackModal">Заказать</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="service-card card">
+                        <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="card-img-top" alt="Электромонтажные работы">
+                        <div class="card-body">
+                            <h5 class="card-title">🔌 Электромонтажные работы</h5>
+                            <p class="card-text">Полная замена электропроводки, установка щитка, розеток, выключателей, монтаж освещения.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="price-badge">от 45 000 ₽</span>
+                                <button class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#callbackModal">Заказать</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Гарантия -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-5 mb-lg-0">
+                    <div class="guarantee-card">
+                        <h2 class="mb-4">🛡 Гарантия качества и сроков</h2>
+                        <p class="mb-4">Мы уверены в качестве своих работ и даем официальную гарантию 3 года на все виды ремонтных работ.</p>
+                        
+                        <div class="mb-4">
+                            <h5><i class="fas fa-file-contract me-2"></i>Прозрачный договор</h5>
+                            <p>Все условия, сроки и стоимость фиксируем в договоре. Никаких скрытых платежей.</p>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <h5><i class="fas fa-calendar-alt me-2"></i>Соблюдение сроков</h5>
+                            <p>За каждый день просрочки мы выплачиваем 1% от суммы договора. Сроки зафиксированы документально.</p>
+                        </div>
+                        
+                        <div>
+                            <h5><i class="fas fa-tools me-2"></i>Качественные материалы</h5>
+                            <p>Работаем только с проверенными поставщиками. Используем материалы премиум-класса.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6">
+                    <div class="calculator-box">
+                        <h4 class="mb-4">📋 Получить детальную смету бесплатно</h4>
+                        <p class="text-muted mb-4">Оставьте заявку и наш инженер приедет к вам для бесплатного замера и составления точной сметы</p>
+                        
+                        <form id="detailedEstimate">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <input type="text" class="form-control" placeholder="Ваше имя" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <input type="tel" class="form-control" placeholder="Телефон" required>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <input type="text" class="form-control" placeholder="Адрес объекта">
+                            </div>
+                            
+                            <div class="mb-3">
+                                <textarea class="form-control" rows="3" placeholder="Опишите задачу (например: капитальный ремонт 2-комнатной квартиры)"></textarea>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Желаемая дата замера</label>
+                                <input type="date" class="form-control">
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary w-100">
+                                <i class="fas fa-ruler-combined me-2"></i>Вызвать замерщика бесплатно
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Портфолио -->
+    <section class="py-5" id="portfolio">
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col-12">
+                    <h2 class="section-title fw-bold">📸 Наши работы</h2>
+                    <p class="text-muted">Реализованные проекты ремонта квартир в Санкт-Петербурге</p>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-6 col-lg-4">
+                    <div class="portfolio-item">
+                        <img src="https://avatars.mds.yandex.net/i?id=d3967056673362e4b9ce5b8f6eedc924ea743152-16239175-images-thumbs&n=13" alt="Ремонт квартиры на Васильевском острове">
+                        <div class="portfolio-overlay">
+                            <h5>Квартира на Васильевском</h5>
+                            <p>Капитальный ремонт 3-комнатной квартиры, 85 м²</p>
+                            <small>Срок: 45 дней</small>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4">
+                    <div class="portfolio-item">
+                        <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Ремонт ванной комнаты">
+                        <div class="portfolio-overlay">
+                            <h5>Ванная комната в Приморском районе</h5>
+                            <p>Полный ремонт с заменой сантехники</p>
+                            <small>Срок: 14 дней</small>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4">
+                    <div class="portfolio-item">
+                        <img src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Ремонт кухни">
+                        <div class="portfolio-overlay">
+                            <h5>Кухня-гостиная на Московском проспекте</h5>
+                            <p>Объединение кухни и гостиной, евроремонт</p>
+                            <small>Срок: 30 дней</small>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4">
+                    <div class="portfolio-item">
+                        <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Косметический ремонт">
+                        <div class="portfolio-overlay">
+                            <h5>Квартира в новостройке, Фрунзенский район</h5>
+                            <p>Косметический ремонт 2-комнатной квартиры</p>
+                            <small>Срок: 21 день</small>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4">
+                    <div class="portfolio-item">
+                        <img src="https://images.unsplash.com/photo-1519710164239-da123dc03ef4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Капитальный ремонт">
+                        <div class="portfolio-overlay">
+                            <h5>Сталинка в центре СПБ</h5>
+                            <p>Капитальный ремонт с перепланировкой</p>
+                            <small>Срок: 60 дней</small>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4">
+                    <div class="portfolio-item">
+                        <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Дизайнерский ремонт">
+                        <div class="portfolio-overlay">
+                            <h5>Лофт на Петроградской стороне</h5>
+                            <p>Дизайнерский ремонт квартиры-студии</p>
+                            <small>Срок: 50 дней</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mt-5">
+                <div class="col-12 text-center">
+                    <button class="btn btn-primary btn-lg" data-bs-toggle="modal" data-bs-target="#portfolioModal">
+                        <i class="fas fa-images me-2"></i>Смотреть все 124 проекта
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Этапы работы -->
+    <section class="py-5 bg-light" id="steps">
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col-12 text-center">
+                    <h2 class="section-title center fw-bold">📋 Этапы работы</h2>
+                    <p class="text-muted">Четкий план от первой консультации до сдачи объекта</p>
+                </div>
+            </div>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-icon">
+                        <i class="fas fa-phone-alt"></i>
+                    </div>
+                    <div class="bg-white rounded-3 p-4 shadow-sm">
+                        <h5>1. Заявка и консультация</h5>
+                        <p class="mb-0">Вы оставляете заявку, мы перезваниваем в течение 15 минут. Бесплатная консультация по телефону.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-icon">
+                        <i class="fas fa-ruler-combined"></i>
+                    </div>
+                    <div class="bg-white rounded-3 p-4 shadow-sm">
+                        <h5>2. Бесплатный выезд замерщика</h5>
+                        <p class="mb-0">Наш инженер приезжает к вам, делает замеры, обсуждает детали и составляет точную смету.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-icon">
+                        <i class="fas fa-file-contract"></i>
+                    </div>
+                    <div class="bg-white rounded-3 p-4 shadow-sm">
+                        <h5>3. Заключение договора</h5>
+                        <p class="mb-0">Подписываем договор с фиксированной стоимостью и сроками. Предоплата 0%.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <div class="bg-white rounded-3 p-4 shadow-sm">
+                        <h5>4. Начало работ</h5>
+                        <p class="mb-0">Завозим материалы, начинаем работы по утвержденному плану. Закрепляем персонального прораба.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-icon">
+                        <i class="fas fa-clipboard-check"></i>
+                    </div>
+                    <div class="bg-white rounded-3 p-4 shadow-sm">
+                        <h5>5. Контроль качества</h5>
+                        <p class="mb-0">Регулярные отчеты, фото и видео с объекта. Вы всегда в курсе процесса.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-icon">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <div class="bg-white rounded-3 p-4 shadow-sm">
+                        <h5>6. Сдача объекта и гарантия</h5>
+                        <p class="mb-0">Уборка, финальный осмотр, подписание акта приемки. Даем гарантию 3 года на все работы.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Отзывы -->
+    <section class="py-5" id="reviews">
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col-12">
+                    <h2 class="section-title fw-bold">⭐ Отзывы наших клиентов</h2>
+                    <p class="text-muted">Что говорят заказчики после ремонта</p>
+                </div>
+            </div>
+            
+            <div class="swiper reviewsSwiper">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide">
+                        <div class="review-card">
+                            <div class="mb-3">
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                            </div>
+                            <p>"Заказали капитальный ремонт 2-комнатной квартиры. Сделали за 40 дней, как и обещали. Качество работ отличное, прораб постоянно был на связи, присылал фотоотчеты. Особенно понравилось, что убрали после ремонта - заходишь в чистую квартиру. Спасибо!"</p>
+                            <div class="review-author">
+                                <img src="https://avatars.mds.yandex.net/i?id=6fdedbc02977484889999130b3e668c8dc847b08-9730803-images-thumbs&n=13" alt="Ольга">
+                                <div>
+                                    <h6 class="mb-0">Ольга Смирнова</h6>
+                                    <small class="text-muted">Васильевский остров, 2-комн. кв., 65 м²</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="swiper-slide">
+                        <div class="review-card">
+                            <div class="mb-3">
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                            </div>
+                            <p>"Делали ремонт в ванной и кухне. Работы начали в срок, материалы привезли те, что были в смете. Сантехнику установили аккуратно, плитку положили ровно. По деньгам сошлись точно по смете, никаких доплат не было. Буду рекомендовать вас знакомым."</p>
+                            <div class="review-author">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Андрей">
+                                <div>
+                                    <h6 class="mb-0">Андрей Петров</h6>
+                                    <small class="text-muted">Приморский район, ремонт санузла и кухни</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="swiper-slide">
+                        <div class="review-card">
+                            <div class="mb-3">
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                            </div>
+                            <p>"Купили квартиру в новостройке, нужен был ремонт под ключ. Обратились в эту компанию. Сделали дизайн-проект, потом реализовали. Получилось даже лучше, чем ожидали! Все сроки соблюдены, команда работала аккуратно. Очень довольны результатом!"</p>
+                            <div class="review-author">
+                                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Екатерина">
+                                <div>
+                                    <h6 class="mb-0">Екатерина Иванова</h6>
+                                    <small class="text-muted">Фрунзенский район, новостройка, 75 м²</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="swiper-slide">
+                        <div class="review-card">
+                            <div class="mb-3">
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                            </div>
+                            <p>"Нужно было срочно сделать косметический ремонт перед продажей квартиры. Уложились в 2 недели, как и договаривались. Квартиру продали за 5 дней после ремонта по хорошей цене. Спасибо за оперативность и качество!"</p>
+                            <div class="review-author">
+                                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Дмитрий">
+                                <div>
+                                    <h6 class="mb-0">Дмитрий Козлов</h6>
+                                    <small class="text-muted">Калининский район, косметический ремонт</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-pagination"></div>
+                <div class="swiper-button-next"></div>
+                <div class="swiper-button-prev"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Контакты -->
+    <section class="py-5 bg-light" id="contacts">
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col-12 text-center">
+                    <h2 class="section-title center fw-bold">📍 Контакты</h2>
+                    <p class="text-muted">Пригласите нашего замерщика или приезжайте в офис</p>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <div class="contact-info-card">
+                        <h4 class="mb-4"><i class="fas fa-map-marker-alt text-primary me-2"></i>Наш офис</h4>
+                        <p class="mb-3"><i class="fas fa-map-pin me-3"></i>Санкт-Петербург, ул. Примерная, д. 10, офис 45</p>
+                        <p class="mb-3"><i class="fas fa-clock me-3"></i>Пн-Пт: 9:00-20:00, Сб-Вс: 10:00-18:00</p>
+                        <p class="mb-4"><i class="fas fa-phone-alt me-3"></i>+7 (812) 123-45-67</p>
+                        
+                        <h5 class="mt-4 mb-3">📞 Зона работы</h5>
+                        <p>Работаем во всех районах Санкт-Петербурга и Ленинградской области.</p>
+                        
+                        <h5 class="mt-4 mb-3">🚗 Парковка</h5>
+                        <p>Для клиентов бесплатная парковка у офиса.</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 mb-4">
+                    <div class="contact-info-card">
+                        <h4 class="mb-4"><i class="fas fa-pencil-alt text-primary me-2"></i>Быстрая заявка</h4>
+                        
+                        <form id="contactForm">
+                            <div class="mb-3">
+                                <input type="text" class="form-control" placeholder="Ваше имя" required>
+                            </div>
+                            <div class="mb-3">
+                                <input type="tel" class="form-control" placeholder="Телефон" required>
+                            </div>
+                            <div class="mb-3">
+                                <input type="email" class="form-control" placeholder="Email">
+                            </div>
+                            <div class="mb-3">
+                                <textarea class="form-control" rows="3" placeholder="Сообщение (необязательно)"></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100">
+                                <i class="fas fa-paper-plane me-2"></i>Отправить заявку
+                            </button>
+                        </form>
+                        
+                        <div class="mt-4">
+                            <h6>Мы в соцсетях:</h6>
+                            <div class="d-flex gap-3">
+                                <a href="#" class="text-primary fs-4"><i class="fab fa-vk"></i></a>
+                                <a href="#" class="text-primary fs-4"><i class="fab fa-telegram"></i></a>
+                                <a href="#" class="text-primary fs-4"><i class="fab fa-instagram"></i></a>
+                                <a href="#" class="text-primary fs-4"><i class="fab fa-youtube"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 mb-4">
+                    <div class="map-container">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1998.603625300316!2d30.320858716096975!3d59.93871616905379!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4696310fca5ba729%3A0xea9c53d4493c879f!2z0JHQvtC70YzRiNCw0Y8g0JrQvtC90Y7RiNC10L3QvdCw0Y8g0YPQuy4sIDE5LzgsINCh0LDQvdC60YIt0J_QtdGC0LXRgNCx0YPRgNCzLCAxOTExODY!5e0!3m2!1sru!2sru!4v1620138888554!5m2!1sru!2sru" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer class="bg-dark text-white py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h4 class="mb-3">
+                        <i class="fas fa-home text-primary me-2"></i>
+                        РемонтКвартир<span class="text-primary">СПБ</span>
+                    </h4>
+                    <p>Качественный ремонт квартир в Санкт-Петербурге с гарантией 3 года. Работаем с 2017 года.</p>
+                    <p>ООО "РемонтСтрой" • ИНН 1234567890 • ОГРН 1234567890123</p>
+                </div>
+                
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5>Услуги</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#services" class="text-white-50 text-decoration-none">Косметический ремонт</a></li>
+                        <li><a href="#services" class="text-white-50 text-decoration-none">Капитальный ремонт</a></li>
+                        <li><a href="#services" class="text-white-50 text-decoration-none">Евроремонт</a></li>
+                        <li><a href="#services" class="text-white-50 text-decoration-none">Ремонт ванной</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5>Контакты</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><i class="fas fa-map-marker-alt me-2"></i>СПБ, ул. Примерная, 10</li>
+                        <li class="mb-2"><i class="fas fa-phone-alt me-2"></i>+7 (812) 123-45-67</li>
+                        <li class="mb-2"><i class="fas fa-envelope me-2"></i>info@remontkvartirspb.ru</li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-3 mb-4">
+                    <h5>Работаем ежедневно</h5>
+                    <p>9:00-20:00 без выходных</p>
+                    <button class="btn btn-primary w-100 mb-3" data-bs-toggle="modal" data-bs-target="#callbackModal">
+                        <i class="fas fa-calculator me-2"></i>Рассчитать стоимость
+                    </button>
+                    <a href="tel:+78121234567" class="btn btn-outline-light w-100">
+                        <i class="fas fa-phone-alt me-2"></i>Позвонить сейчас
+                    </a>
+                </div>
+            </div>
+            
+            <hr class="bg-white-50">
+            
+            <div class="row pt-3">
+                <div class="col-md-6">
+                    <p class="mb-0">© 2024 РемонтКвартирСПБ. Все права защищены</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <a href="#" class="text-white-50 text-decoration-none me-3">Политика конфиденциальности</a>
+                    <a href="#" class="text-white-50 text-decoration-none">Договор оферты</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Виджеты -->
+    <div class="phone-fixed">
+        <a href="tel:+78121234567" class="phone-btn">
+            <i class="fas fa-phone-alt"></i>
+        </a>
+    </div>
+    
+    <div class="sticky-widget">
+        <a href="https://wa.me/78121234567" target="_blank" class="whatsapp-btn">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+    </div>
+
+    <!-- Модальное окно обратного звонка -->
+    <div class="modal fade" id="callbackModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">📞 Заказать бесплатный замер</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="mb-4">Оставьте контакты и наш менеджер перезвонит вам в течение 15 минут</p>
+                    <form id="modalForm">
+                        <div class="mb-3">
+                            <input type="text" class="form-control" placeholder="Ваше имя" required>
+                        </div>
+                        <div class="mb-3">
+                            <input type="tel" class="form-control" placeholder="Телефон" required>
+                        </div>
+                        <div class="mb-3">
+                            <textarea class="form-control" rows="2" placeholder="Комментарий (необязательно)"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">
+                            <i class="fas fa-paper-plane me-2"></i>Заказать замер
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно портфолио -->
+    <div class="modal fade" id="portfolioModal" tabindex="-1">
+        <div class="modal-dialog modal-xl modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">📸 Все наши работы</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="mb-4">Более 124 реализованных проектов в Санкт-Петербурге</p>
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <img src="https://avatars.mds.yandex.net/i?id=d7f4f22820464a69d3e5bf2c8799f7035a0a8c6f-4902117-images-thumbs&n=13" class="img-fluid rounded" alt="Проект 1">
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="img-fluid rounded" alt="Проект 2">
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <img src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="img-fluid rounded" alt="Проект 3">
+                        </div>
+                    </div>
+                    <div class="text-center mt-4">
+                        <p>Хотите увидеть больше наших работ? Запросите полное портфолио!</p>
+                        <button class="btn btn-primary" data-bs-dismiss="modal" data-bs-toggle="modal" data-bs-target="#callbackModal">
+                            <i class="fas fa-envelope me-2"></i>Запросить портфолио
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
+    <script>
+        // Инициализация Swiper для отзывов
+        const swiper = new Swiper('.reviewsSwiper', {
+            slidesPerView: 1,
+            spaceBetween: 30,
+            pagination: {
+                el: '.swiper-pagination',
+                clickable: true,
+            },
+            navigation: {
+                nextEl: '.swiper-button-next',
+                prevEl: '.swiper-button-prev',
+            },
+            breakpoints: {
+                768: {
+                    slidesPerView: 2,
+                },
+                992: {
+                    slidesPerView: 3,
+                }
+            }
+        });
+        
+        // Калькулятор стоимости
+        const pricePerMeter = {
+            cosmetic: 3500,
+            standard: 6500,
+            euro: 9500,
+            designer: 12000
+        };
+        
+        const areaRange = document.getElementById('areaRange');
+        const areaValue = document.getElementById('areaValue');
+        const repairType = document.getElementById('repairType');
+        const totalPrice = document.getElementById('totalPrice');
+        
+        function calculatePrice() {
+            const area = parseInt(areaRange.value);
+            const type = repairType.value;
+            const basePrice = pricePerMeter[type] * area;
+            
+            // Корректировка в зависимости от количества комнат
+            const rooms = parseInt(document.getElementById('roomsCount').value);
+            let roomFactor = 1;
+            if (rooms === 1) roomFactor = 1.1;
+            if (rooms === 3) roomFactor = 0.95;
+            if (rooms >= 4) roomFactor = 0.9;
+            
+            const finalPrice = Math.round(basePrice * roomFactor);
+            
+            areaValue.textContent = area;
+            totalPrice.textContent = finalPrice.toLocaleString('ru-RU');
+        }
+        
+        areaRange.addEventListener('input', calculatePrice);
+        repairType.addEventListener('change', calculatePrice);
+        document.getElementById('roomsCount').addEventListener('change', calculatePrice);
+        
+        // Инициализация калькулятора
+        calculatePrice();
+        
+        // Плавная прокрутка
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Изменение навигации при скролле
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 100) {
+                navbar.classList.add('navbar-scrolled');
+            } else {
+                navbar.classList.remove('navbar-scrolled');
+            }
+        });
+        
+        // Отправка форм
+        document.querySelectorAll('form').forEach(form => {
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Здесь обычно отправка на сервер
+                // В демо-версии просто показываем сообщение
+                
+                const formData = new FormData(this);
+                const name = formData.get('name') || formData.get('firstName') || 'Клиент';
+                
+                alert(`Спасибо, ${name}! Мы свяжемся с вами в течение 15 минут.`);
+                
+                // Закрываем модальное окно, если оно открыто
+                const modal = bootstrap.Modal.getInstance(document.getElementById('callbackModal'));
+                if (modal) modal.hide();
+                
+                // Сбрасываем форму
+                this.reset();
+                
+                // Пересчитываем калькулятор
+                if (this.id === 'quickCalculator') {
+                    calculatePrice();
+                }
+            });
+        });
+        
+        // Анимация счетчиков
+        function animateCounter(element, target, duration) {
+            let start = 0;
+            const increment = target / (duration / 16);
+            const timer = setInterval(() => {
+                start += increment;
+                if (start >= target) {
+                    element.textContent = target + '+';
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(start);
+                }
+            }, 16);
+        }
+        
+        // Запуск анимации счетчиков при прокрутке
+        let countersAnimated = false;
+        function checkCounters() {
+            const statsSection = document.querySelector('.stats-counter').closest('section');
+            const sectionTop = statsSection.offsetTop;
+            const windowBottom = window.scrollY + window.innerHeight;
+            
+            if (windowBottom > sectionTop + 100 && !countersAnimated) {
+                document.querySelectorAll('.stats-counter').forEach(counter => {
+                    const target = parseInt(counter.textContent);
+                    if (!isNaN(target)) {
+                        animateCounter(counter, target, 1500);
+                    }
+                });
+                countersAnimated = true;
+            }
+        }
+        
+        window.addEventListener('scroll', checkCounters);
+        // Проверяем сразу, если страница загрузилась с прокруткой
+        checkCounters();
+    </script>
+</body>
+</html>
